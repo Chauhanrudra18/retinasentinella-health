@@ -47,7 +47,7 @@ function ReviewCase() {
   const navigate = useNavigate();
   const screening = getScreening(caseId);
 
-  const [decision, setDecision] = useState(DECISIONS[0]);
+  const [decision, setDecision] = useState<string>(DECISIONS[0]!);
   const [assessment, setAssessment] = useState("");
   const [notes, setNotes] = useState("");
   const [followUp, setFollowUp] = useState(screening?.followUp ?? "Review in 6 months");
