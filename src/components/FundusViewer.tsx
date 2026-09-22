@@ -22,14 +22,14 @@ function blobPath(l: Lesion) {
 
 interface Props {
   src: string;
-  alt?: string;
-  lesions?: Lesion[];
-  explainability?: ExplainabilityResult;
+  alt?: string | undefined;
+  lesions?: Lesion[] | undefined;
+  explainability?: ExplainabilityResult | undefined;
   layers: Record<ViewerLayer, boolean>;
-  className?: string;
+  className?: string | undefined;
   /** hide zoom / fullscreen chrome (used for small side-by-side panels) */
-  compact?: boolean;
-  caption?: string;
+  compact?: boolean | undefined;
+  caption?: string | undefined;
 }
 
 export function FundusViewer({
