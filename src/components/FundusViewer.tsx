@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useState } from "react";
 import { Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { ExplainabilityResult, Lesion } from "@/lib/types";
 import { LESION_META } from "@/lib/types";
@@ -44,7 +44,7 @@ export function FundusViewer({
 }: Props) {
   const [zoom, setZoom] = useState(1);
   const [full, setFull] = useState(false);
-  const gradId = useMemo(() => `heat-${Math.random().toString(36).slice(2, 8)}`, []);
+  const gradId = `heat-${useId().replace(/:/g, "")}`;
 
   const body = (
     <div className={cn("relative aspect-square w-full overflow-hidden rounded-lg bg-black", className)}>
