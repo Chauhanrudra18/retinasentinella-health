@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useState } from "react";
 import { Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import type { ExplainabilityResult, Lesion } from "@/lib/types";
 import { LESION_META } from "@/lib/types";
@@ -22,14 +22,14 @@ function blobPath(l: Lesion) {
 
 interface Props {
   src: string;
-  alt?: string;
-  lesions?: Lesion[];
-  explainability?: ExplainabilityResult;
+  alt?: string | undefined;
+  lesions?: Lesion[] | undefined;
+  explainability?: ExplainabilityResult | undefined;
   layers: Record<ViewerLayer, boolean>;
-  className?: string;
+  className?: string | undefined;
   /** hide zoom / fullscreen chrome (used for small side-by-side panels) */
-  compact?: boolean;
-  caption?: string;
+  compact?: boolean | undefined;
+  caption?: string | undefined;
 }
 
 export function FundusViewer({
@@ -44,7 +44,7 @@ export function FundusViewer({
 }: Props) {
   const [zoom, setZoom] = useState(1);
   const [full, setFull] = useState(false);
-  const gradId = useMemo(() => `heat-${Math.random().toString(36).slice(2, 8)}`, []);
+  const gradId = `heat-${useId().replace(/:/g, "")}`;
 
   const body = (
     <div className={cn("relative aspect-square w-full overflow-hidden rounded-lg bg-black", className)}>
