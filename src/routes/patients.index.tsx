@@ -54,7 +54,7 @@ function PatientsPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {rows.map((p) => {
-                const latest = p.screenings[0];
+                const latest = p.screenings[0]!;
                 return (
                   <tr key={p.info.patientId} className="cursor-pointer hover:bg-muted/40">
                     <td className="px-5 py-3 font-medium">

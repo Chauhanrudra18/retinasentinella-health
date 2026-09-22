@@ -37,7 +37,7 @@ function PatientProfile() {
   }
 
   const list = record.screenings;
-  const latest = list[0];
+  const latest = list[0]!;
   const previous = list[1];
 
   return (

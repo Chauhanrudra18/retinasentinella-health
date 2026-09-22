@@ -18,7 +18,7 @@ export interface QualityResult {
   brightness: number;
   fieldDefinition: number;
   artifacts: "Low" | "Moderate" | "High";
-  reason?: string;
+  reason?: string | undefined;
 }
 
 export type DRGrade = "R0" | "R1" | "R2" | "R3";
@@ -54,7 +54,7 @@ export interface ConsistencyResult {
   model2: string;
   message: string;
   recheckAttempts: number;
-  recheckResolved?: boolean;
+  recheckResolved?: boolean | undefined;
 }
 
 export interface AnalysisResult {
@@ -90,9 +90,9 @@ export interface Screening {
   analysis: AnalysisResult;
   reviewStatus: ReviewStatus;
   priority: "High" | "Medium" | "Low";
-  decision?: string;
-  assessment?: string;
-  notes?: string;
+  decision?: string | undefined;
+  assessment?: string | undefined;
+  notes?: string | undefined;
   followUp: string;
   synced: boolean;
 }

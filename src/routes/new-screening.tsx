@@ -94,7 +94,7 @@ function NewScreening() {
 
   const [step, setStep] = useState<Step>("patient");
   const [patient, setPatient] = useState<PatientInfo>(emptyPatient);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<{ patientId?: string; name?: string; age?: string }>({});
   const [eye, setEye] = useState<"Right" | "Left">("Right");
 
   const [image, setImage] = useState<ImageRef | null>(null);
@@ -116,7 +116,7 @@ function NewScreening() {
   );
 
   function submitPatient() {
-    const e: Record<string, string> = {};
+    const e: { patientId?: string; name?: string; age?: string } = {};
     if (!patient.patientId.trim()) e.patientId = "Patient ID is required";
     if (!patient.name.trim()) e.name = "Patient name is required";
     if (!patient.age.trim()) e.age = "Age is required";
